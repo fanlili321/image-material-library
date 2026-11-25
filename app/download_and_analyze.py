@@ -20,7 +20,7 @@ logging.basicConfig(
 log = logging.getLogger()
 
 LARK_ENV = {**os.environ, "LARK_CLI_NO_PROXY": "1"}
-JPEGDIR = Path("/Users/fanlili/Desktop/范丽丽./图片素材库/ppt_jpegs")
+JPEGDIR = Path(__file__).resolve().parent / "ppt_jpegs"
 JPEGDIR.mkdir(exist_ok=True)
 HASH_CACHE = JPEGDIR / "hashes.pkl"
 FLASK_URL = "http://127.0.0.1:5000"
@@ -227,7 +227,7 @@ if __name__ == "__main__":
     clusters = cluster_hashes(ep_filter=covered_eps, threshold=8, min_freq=3)
 
     # 保存聚类结果
-    result_file = Path("/Users/fanlili/Desktop/范丽丽./图片素材库/cluster_results.pkl")
+    result_file = Path(__file__).resolve().parent / "cluster_results.pkl"
     with open(result_file, "wb") as f:
         pickle.dump(clusters, f)
     log.info(f"聚类结果已保存 ({len(clusters)}组)")

@@ -17,7 +17,7 @@ DB_PATH = BASE_DIR / 'library.db'
 UPLOAD_DIR = BASE_DIR / 'static' / 'uploads'
 OUTPUT_DIR = BASE_DIR / 'version_sheet_jpegs'
 MANIFEST_PATH = OUTPUT_DIR / 'manifest.json'
-LARK_CLI = '/Users/fanlili/.npm-global/bin/lark-cli'
+LARK_CLI = str(Path(os.environ.get('LARK_CLI') or shutil.which('lark-cli') or Path.home() / '.npm-global/bin/lark-cli'))
 SHEET_URL = 'https://epndqwwg0a.feishu.cn/sheets/RagSsP5UfhRT7Kt5xJZcoQTXn9f'
 SHEETS = (
     ('72badd', '投顾&通用', 'A1:V211'),

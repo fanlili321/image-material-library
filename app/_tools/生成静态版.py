@@ -3,8 +3,9 @@
 """把图片素材库 library.db 导出为静态 HTML 网页（无需 Python 服务，双击即开）。"""
 import sqlite3, json, os
 
-DB = '/Users/fanlili/Desktop/范丽丽./图片素材库/library.db'
-OUT = '/Users/fanlili/Desktop/范丽丽./图片素材库/图片素材库-静态版.html'
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB = os.path.join(_ROOT, 'library.db')
+OUT = os.path.join(_ROOT, '图片素材库-静态版.html')
 
 conn = sqlite3.connect(DB)
 conn.row_factory = sqlite3.Row

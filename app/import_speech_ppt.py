@@ -20,7 +20,7 @@ logging.basicConfig(
 log = logging.getLogger()
 
 LARK_ENV = {**os.environ, "LARK_CLI_NO_PROXY": "1"}
-WORKDIR = Path("/Users/fanlili/Desktop/范丽丽./图片素材库/speech_jpegs")
+WORKDIR = Path(__file__).resolve().parent / "speech_jpegs"
 WORKDIR.mkdir(exist_ok=True)
 FLASK_URL = "http://127.0.0.1:5001"
 

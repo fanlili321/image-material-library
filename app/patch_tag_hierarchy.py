@@ -3,9 +3,9 @@
 一级：指数、组合、钉大个人、其他
 二级：现有标签归入对应父类
 """
-import sqlite3, uuid
+import os, sqlite3, uuid
 
-DB_PATH = "/Users/fanlili/Desktop/范丽丽./图片素材库/library.db"
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "library.db")
 conn = sqlite3.connect(DB_PATH)
 conn.row_factory = sqlite3.Row
 cur = conn.cursor()

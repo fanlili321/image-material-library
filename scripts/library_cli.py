@@ -7,10 +7,18 @@ import subprocess
 import sys
 from pathlib import Path
 
-LIBRARY = Path(os.environ.get(
-    "IMAGE_MATERIAL_LIBRARY",
-    "/Users/fanlili/Desktop/范丽丽./图片素材库",
-))
+def _default_library():
+    # 优先级：环境变量 IMAGE_MATERIAL_LIBRARY → 同仓库的 app/ 目录（同事克隆仓库后直接可用）→ 范丽丽本机目录
+    env = os.environ.get("IMAGE_MATERIAL_LIBRARY")
+    if env:
+        return Path(env).expanduser()
+    sibling = Path(__file__).resolve().parent.parent / "app"
+    if (sibling / "app.py").is_file():
+        return sibling
+    return Path("/Users/fanlili/Desktop/范丽丽./图片素材库")
+
+
+LIBRARY = _default_library()
 DB = LIBRARY / "library.db"
 UPLOADS = LIBRARY / "static" / "uploads"
 

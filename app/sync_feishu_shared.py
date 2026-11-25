@@ -4,6 +4,7 @@
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -15,7 +16,7 @@ import fitz
 
 BASE_DIR = Path(__file__).resolve().parent
 MANIFEST_PATH = BASE_DIR / 'imports' / 'feishu-shared-manifest.json'
-LARK_CLI = Path('/Users/fanlili/.npm-global/bin/lark-cli')
+LARK_CLI = Path(os.environ.get('LARK_CLI') or shutil.which('lark-cli') or Path.home() / '.npm-global/bin/lark-cli')
 LARK_ENV = {
     **os.environ,
     'LARK_CLI_NO_PROXY': '1',

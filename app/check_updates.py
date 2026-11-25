@@ -10,8 +10,8 @@ from datetime import datetime
 from pathlib import Path
 
 LARK_ENV = {**os.environ, "LARK_CLI_NO_PROXY": "1"}
-DB_PATH = "/Users/fanlili/Desktop/范丽丽./图片素材库/library.db"
-JPEGDIR = Path("/Users/fanlili/Desktop/范丽丽./图片素材库/ppt_jpegs")
+DB_PATH = str(Path(__file__).resolve().parent / "library.db")
+JPEGDIR = Path(__file__).resolve().parent / "ppt_jpegs"
 
 with open(JPEGDIR / "ep_pages.pkl", "rb") as f:
     ep_pages = pickle.load(f)

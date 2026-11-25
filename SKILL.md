@@ -5,7 +5,7 @@ description: Search, browse, inspect, maintain, and reuse the local 银行螺丝
 
 # PPT历史配图库
 
-Use the existing library at `/Users/fanlili/Desktop/范丽丽./图片素材库`. Treat this as the canonical working copy. Do not duplicate its multi-gigabyte image data inside the skill.
+Use the existing library at `/Users/fanlili/Desktop/范丽丽./图片素材库` on 范丽丽's Mac. On a colleague's machine, the library is the `app/` folder of this repository (or the folder set in the `IMAGE_MATERIAL_LIBRARY` environment variable); see `README.md` for setup. Treat that folder as the canonical working copy. Do not duplicate its multi-gigabyte image data inside the skill.
 
 The library is a retrieval and reuse system for the PPT team. Its primary job is to find a useful historical slide image quickly by fuzzy keyword. Keep all pages except covers and final summary pages from public livestream PPT, private/high-net-worth PPT, and external-speech PPT. 螺丝钉学院 is retired from this library and must not be scanned, synchronized, imported, or re-added.
 

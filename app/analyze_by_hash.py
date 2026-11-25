@@ -245,7 +245,7 @@ for item in high_freq[:20]:
     print(f"  出现于：{ep_list}")
 
 # 保存结果
-result_path = Path("/Users/fanlili/Desktop/范丽丽./图片素材库/hash_analysis.pkl")
+result_path = Path(__file__).resolve().parent / "hash_analysis.pkl"
 with open(result_path, "wb") as f:
     pickle.dump(high_freq, f)
 print(f"\n结果已保存到 hash_analysis.pkl")

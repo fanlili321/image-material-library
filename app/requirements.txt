@@ -1,1 +1,6 @@
 flask>=2.3
+Pillow
+ImageHash
+pytesseract
+PyMuPDF
+requests
