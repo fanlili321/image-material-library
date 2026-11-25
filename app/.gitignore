@@ -1,0 +1,19 @@
+# 数据与图片只在本机，不入库
+*.db
+*.db-shm
+*.db-wal
+*.pkl
+*.tmp
+ppt_jpegs/
+private_jpegs/
+speech_jpegs/
+version_sheet_jpegs/
+static/uploads/
+imports/
+recycle/
+backups/
+logs/
+.workbuddy/
+.automation_run_started_at
+.DS_Store
+__pycache__/

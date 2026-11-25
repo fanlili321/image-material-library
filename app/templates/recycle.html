@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图片素材回收站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#1d1d1f;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.top{height:64px;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:12px;padding:0 24px}.top h1{font-size:19px}.btn{border:0;border-radius:8px;padding:8px 13px;cursor:pointer}.ghost{background:#eee}.restore{background:#1677ff;color:#fff}
+.note{margin:18px 24px;padding:12px 16px;background:#fff8e8;border:1px solid #f4d797;border-radius:10px;color:#765b20}
+.grid{padding:0 24px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.card{background:#fff;border-radius:12px;overflow:hidden}.thumb{width:100%;height:150px;object-fit:contain;background:#eee}.body{padding:12px}.name{font-weight:600}.meta{font-size:12px;color:#888;margin:7px 0}.empty{text-align:center;padding:80px;color:#888}
+</style>
+</head>
+<body>
+<div class="top"><h1>🗑️ 图片素材回收站</h1><a href="/"><button class="btn ghost">返回素材库</button></a></div>
+<div class="note">回收站中的素材文件、标签和历史版本均会保留。恢复后会重新出现在主素材库。</div>
+<div class="grid" id="grid"></div><div class="empty" id="empty" style="display:none">回收站为空</div>
+<script>
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+async function load(){
+  const items=await (await fetch('/api/recycle')).json();
+  document.getElementById('grid').innerHTML=items.map(x=>{const v=x.current_version;return `<div class="card">${v?`<img class="thumb" src="/uploads/${v.filename}">`:''}<div class="body"><div class="name">${esc(x.name)}</div><div class="meta">移入时间：${esc(x.deleted_at||'')}</div><div class="meta">${esc(x.delete_reason||'')}</div><button class="btn restore" onclick="restoreAsset('${x.id}')">恢复素材</button></div></div>`}).join('');
+  document.getElementById('empty').style.display=items.length?'none':'block';
+}
+async function restoreAsset(id){const r=await fetch(`/api/recycle/${id}/restore`,{method:'POST'});if(r.ok)load()}
+load();
+</script>
+</body>
+</html>

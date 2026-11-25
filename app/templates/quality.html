@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材质量中心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#1d1d1f;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.top{height:64px;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:12px;padding:0 24px}.top h1{font-size:19px}.btn{border:0;border-radius:8px;padding:8px 13px;cursor:pointer}.ghost{background:#eee}.save{background:#1677ff;color:#fff}
+.stats{padding:18px 24px;display:flex;gap:10px;flex-wrap:wrap}.stat{background:#fff;border-radius:10px;padding:12px 16px;min-width:135px}.stat b{font-size:20px;display:block}.filters{padding:0 24px 16px;display:flex;gap:8px}.filter{border:1px solid #ddd;background:#fff;border-radius:18px;padding:7px 12px;cursor:pointer}.filter.active{background:#1d1d1f;color:#fff}
+.list{padding:0 24px 40px;display:grid;gap:14px}.card{display:grid;grid-template-columns:220px 1fr;background:#fff;border-radius:12px;overflow:hidden}.thumb{width:220px;height:180px;object-fit:contain;background:#eee}.form{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:#777;margin-bottom:4px}.field input,.field textarea{width:100%;border:1px solid #ccc;border-radius:7px;padding:8px}.field textarea{height:62px}.wide{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;align-items:end}.empty{text-align:center;padding:70px;color:#888}.tag-note{padding:0 24px 16px;color:#777}
+@media(max-width:760px){.card{grid-template-columns:1fr}.thumb{width:100%}.form{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="top"><h1>🩺 素材质量中心</h1><a href="/"><button class="btn ghost">返回素材库</button></a></div>
+<div class="stats" id="stats"></div><div class="filters" id="filters"></div><div class="tag-note" id="tagNote"></div>
+<div class="list" id="list"></div><div class="empty" id="empty" style="display:none">当前问题已经全部处理完成</div>
+<script>
+const labels={missing_source:'缺少来源',missing_link:'缺少飞书链接',missing_description:'缺少备注',duplicate_names:'重名素材'};
+let issue='missing_source',items=[];
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+async function load(){
+  const stats=await (await fetch('/api/quality/stats')).json();
+  document.getElementById('stats').innerHTML=`<div class="stat"><b>${stats.active_assets}</b>正式素材</div><div class="stat"><b>${stats.missing_source}</b>缺少来源</div><div class="stat"><b>${stats.missing_link}</b>缺少链接</div><div class="stat"><b>${stats.missing_description}</b>缺少备注</div><div class="stat"><b>${stats.duplicate_name_assets}</b>重名素材</div><div class="stat"><b>${stats.unused_tags}</b>空标签</div>`;
+  document.getElementById('filters').innerHTML=Object.entries(labels).map(([k,v])=>`<button class="filter ${issue===k?'active':''}" onclick="choose('${k}')">${v}</button>`).join('');
+  document.getElementById('tagNote').textContent=stats.unused_tag_names.length?`当前空标签：${stats.unused_tag_names.join('、')}`:'没有空标签';
+  items=await (await fetch(`/api/quality/assets?issue=${issue}&limit=150`)).json();
+  document.getElementById('list').innerHTML=items.map(x=>{const v=x.current_version;return `<div class="card">${v?`<img class="thumb" src="/uploads/${v.filename}">`:''}<div class="form"><div class="field"><label>素材名称</label><input id="name_${x.id}" value="${esc(x.name)}"></div><div class="field"><label>来源</label><input id="source_${x.id}" value="${esc(x.source)}" placeholder="例：第428期第16页"></div><div class="field wide"><label>飞书链接</label><input id="link_${x.id}" value="${esc(x.link)}" placeholder="https://..."></div><div class="field wide"><label>备注说明</label><textarea id="desc_${x.id}">${esc(x.description)}</textarea></div><div class="actions wide"><button class="btn save" onclick="save('${x.id}')">保存并刷新</button></div></div></div>`}).join('');
+  document.getElementById('empty').style.display=items.length?'none':'block';
+}
+function choose(value){issue=value;load()}
+async function save(id){const body={name:document.getElementById(`name_${id}`).value.trim(),source:document.getElementById(`source_${id}`).value.trim(),link:document.getElementById(`link_${id}`).value.trim(),description:document.getElementById(`desc_${id}`).value.trim()};const r=await fetch(`/api/assets/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(r.ok)load()}
+load();
+</script>
+</body></html>
